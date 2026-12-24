@@ -32,13 +32,13 @@
       <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
     </h2>
 
-    {% if post.content %}
-      <div class="blog-featured__preview" itemprop="description">
-        {{ post.content | markdownify }}
-      </div>
-    {% elsif post.excerpt %}
+    {% if post.excerpt %}
       <div class="blog-featured__preview" itemprop="description">
         {{ post.excerpt | markdownify }}
+      </div>
+    {% elsif post.content %}
+      <div class="blog-featured__preview" itemprop="description">
+        {{ post.content | markdownify }}
       </div>
     {% endif %}
 
