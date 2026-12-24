@@ -6,3 +6,213 @@
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin2 | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+/* Dark mode override: deep charcoal + ocean-teal/amber ambient glow + atmospheric contours */
+html {
+  background-color: #101214;
+}
+
+html body {
+  background: transparent !important;
+  color: #eceef2;
+  position: relative;
+  z-index: 0;
+}
+
+html body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: #101214;
+  background-image:
+    radial-gradient(62vw 58vh at 16% 22%, rgba(45, 180, 170, 0.16), transparent 68%),
+    radial-gradient(60vw 55vh at 80% 18%, rgba(217, 145, 86, 0.12), transparent 68%),
+    radial-gradient(58vw 52vh at 56% 78%, rgba(72, 112, 186, 0.11), transparent 70%),
+    radial-gradient(120% 95% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+html body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("{{ '/images/dark-contours.svg' | relative_url }}");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Clear theme's opaque #252a34 blocks so the backdrop shows through */
+html .initial-content,
+html #main,
+html .page,
+html .archive,
+html .sidebar,
+html .greedy-nav {
+  background: transparent !important;
+}
+
+html .masthead {
+  background: rgba(16, 18, 20, 0.72) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html .page__footer {
+  background: rgba(12, 14, 16, 0.72) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html .greedy-nav .hidden-links,
+html .masthead__dropdown-menu {
+  background: rgba(20, 23, 27, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Keep desktop sidebar profile links/location flush and transparent */
+html .author__urls-wrapper .author__urls {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html .author__urls-wrapper .author__urls li {
+  white-space: normal;
+}
+
+@media (max-width: 63.9375em) {
+  html .author__urls-wrapper .author__urls {
+    background: rgba(20, 23, 27, 0.94) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 0.75rem 1rem !important;
+  }
+}
+
+@media (min-width: 64em) {
+  html .sidebar {
+    overflow: visible !important;
+  }
+}
+
+html .masthead-search__input {
+  background: rgba(20, 23, 27, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #eceef2 !important;
+}
+
+html .author__urls-wrapper button {
+  background: rgba(20, 23, 27, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Translucent frosted cards across software, blog, research, and resources */
+html .pkg-hero,
+html .pkg-card,
+html .pkg-stats__item,
+html .pkg-section--tinted,
+html .pkg-shot,
+html .pkg-related__item,
+html .swi-card,
+html .blog-featured,
+html .blog-tile,
+html .software-tile,
+html .resource-tile,
+html .resource-page__card,
+html .research-project-tile,
+html .research-topic-tile {
+  background-color: rgba(20, 23, 27, 0.72) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html .pkg-subnav {
+  background: rgba(20, 23, 27, 0.68) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html .swi-chip {
+  background: rgba(20, 23, 27, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html .swi-chip.is-active {
+  background: #3fc4b6 !important;
+  border-color: #3fc4b6 !important;
+  color: #071413 !important;
+}
+
+html .pkg-card:hover,
+html .swi-card:hover,
+html .blog-tile:hover,
+html .software-tile:hover,
+html .resource-tile:hover,
+html .research-project-tile:hover,
+html .research-topic-tile:hover {
+  background-color: rgba(30, 36, 42, 0.82) !important;
+  border-color: rgba(63, 196, 182, 0.35);
+}
+
+html .pkg-footer-cta {
+  background:
+    linear-gradient(120deg, rgba(45, 180, 170, 0.16), rgba(217, 145, 86, 0.11)),
+    rgba(20, 23, 27, 0.78) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html .pkg-install {
+  background: rgba(8, 10, 12, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Keep prose code blocks deep neutral charcoal */
+html div.highlighter-rouge,
+html figure.highlight,
+html pre.highlight {
+  background: rgba(10, 12, 14, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html .page__content p > code,
+html .page__content li > code,
+html .page__content td > code,
+html .pkg-card__text code,
+html .pkg-lede code,
+html .pkg-why__text code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6eef0;
+  border-radius: 4px;
+  padding: 0.08em 0.32em;
+}
+
+/* Subtle teal accent alignment */
+html a,
+html .pkg-crumbs a,
+html .swi-card__foot a,
+html .pkg-related__item strong {
+  color: #3fc4b6;
+}
+
+html a:hover {
+  color: #63d8cb;
+}
+
+html .pkg-btn--primary {
+  background: #3fc4b6;
+  border-color: #3fc4b6;
+  color: #071413;
+}
+
+html .pkg-btn--primary:hover {
+  background: #55d0c3;
+  color: #071413;
+}

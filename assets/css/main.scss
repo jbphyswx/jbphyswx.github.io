@@ -7,3 +7,177 @@ search: false
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
+
+/* Light mode counterpart: warm alabaster + ocean-teal/amber ambient wash + atmospheric contours */
+html {
+  background-color: #f6f7f5;
+}
+
+html body {
+  background: transparent !important;
+  color: #1f2933;
+  position: relative;
+  z-index: 0;
+}
+
+html body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: #f6f7f5;
+  background-image:
+    radial-gradient(64vw 58vh at 16% 22%, rgba(20, 184, 166, 0.085), transparent 68%),
+    radial-gradient(60vw 55vh at 80% 18%, rgba(224, 122, 95, 0.075), transparent 68%),
+    radial-gradient(58vw 52vh at 56% 78%, rgba(56, 189, 248, 0.07), transparent 70%);
+}
+
+html body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("{{ '/images/light-contours.svg' | relative_url }}");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Clear opaque theme wrappers so contours show through */
+html .initial-content,
+html #main,
+html .page,
+html .archive,
+html .sidebar,
+html .greedy-nav {
+  background: transparent !important;
+}
+
+html .masthead {
+  background: rgba(248, 249, 247, 0.78) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+html .page__footer {
+  background: rgba(244, 246, 243, 0.78) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+html .greedy-nav .hidden-links,
+html .masthead__dropdown-menu {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Keep desktop sidebar profile links/location flush and transparent */
+html .author__urls-wrapper .author__urls {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html .author__urls-wrapper .author__urls li {
+  white-space: normal;
+}
+
+@media (max-width: 63.9375em) {
+  html .author__urls-wrapper .author__urls {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
+    padding: 0.75rem 1rem !important;
+  }
+}
+
+@media (min-width: 64em) {
+  html .sidebar {
+    overflow: visible !important;
+  }
+}
+
+html .masthead-search__input {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #1f2933 !important;
+}
+
+/* Translucent frosted white cards across software, blog, research, and resources */
+html .pkg-hero,
+html .pkg-card,
+html .pkg-stats__item,
+html .pkg-section--tinted,
+html .pkg-shot,
+html .pkg-related__item,
+html .swi-card,
+html .blog-featured,
+html .blog-tile,
+html .software-tile,
+html .resource-tile,
+html .resource-page__card,
+html .research-project-tile,
+html .research-topic-tile {
+  background-color: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+html .pkg-subnav {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+
+html .swi-chip {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html .swi-chip.is-active {
+  background: #20857c !important;
+  border-color: #20857c !important;
+  color: #fff !important;
+}
+
+html .pkg-card:hover,
+html .swi-card:hover,
+html .blog-tile:hover,
+html .software-tile:hover,
+html .resource-tile:hover,
+html .research-project-tile:hover,
+html .research-topic-tile:hover {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(32, 133, 124, 0.35);
+}
+
+html .pkg-footer-cta {
+  background:
+    linear-gradient(120deg, rgba(20, 184, 166, 0.12), rgba(224, 122, 95, 0.09)),
+    rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+/* Deeper teal accent for clean contrast on light background */
+html .pkg-crumbs a,
+html .swi-card__foot a,
+html .pkg-related__item strong {
+  color: #1f7f76;
+}
+
+html .pkg-btn--primary {
+  background: #20857c;
+  border-color: #20857c;
+  color: #fff;
+}
+
+html .pkg-btn--primary:hover {
+  background: #1a6e66;
+  color: #fff;
+}
