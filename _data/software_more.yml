@@ -1,0 +1,9 @@
+# Repos without a full page — shown as compact cards under "More packages" on /software/.
+- title: "ClimaSimulations.jl"
+  category: "Atmosphere & Climate"
+  excerpt: "Setups for canonical simulations and calibrations using the CliMA modeling stack."
+  repo: "https://github.com/jbphyswx/ClimaSimulations.jl"
+- title: "BulkSchemeSGSCondensatePartitioning.jl"
+  category: "Atmosphere & Climate"
+  excerpt: "Single-column bulk-scheme model testing equilibrium and non-equilibrium subgrid-scale condensate partitioning."
+  repo: "https://github.com/jbphyswx/BulkSchemeSGSCondensatePartitioning.jl"
