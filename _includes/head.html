@@ -104,12 +104,35 @@
 <link rel="stylesheet alternate" href="{{ '/assets/css/theme2.css' | relative_url }}" id="theme_source_2">
 <script>
   (function () {
-    var theme = sessionStorage.getItem('theme');
     var node1 = document.getElementById('theme_source');
     var node2 = document.getElementById('theme_source_2');
-    if (!node1 || !node2 || theme !== 'dark') return;
-    node1.setAttribute('rel', 'stylesheet alternate');
-    node2.setAttribute('rel', 'stylesheet');
+    if (!node1 || !node2) return;
+    var theme = null;
+    try { theme = localStorage.getItem('theme'); } catch (e) {}
+    if (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      theme = 'dark';
+    }
+    if (theme === 'dark') {
+      node1.setAttribute('rel', 'stylesheet alternate');
+      node2.setAttribute('rel', 'stylesheet');
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (err) {}
+        if (saved) return;
+        if (e.matches) {
+          node1.setAttribute('rel', 'stylesheet alternate');
+          node2.setAttribute('rel', 'stylesheet');
+        } else {
+          node2.setAttribute('rel', 'stylesheet alternate');
+          node1.setAttribute('rel', 'stylesheet');
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
   })();
 </script>
 {% endif %}
