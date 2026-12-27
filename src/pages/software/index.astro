@@ -1,0 +1,73 @@
+---
+import '../../styles/software.css';
+import Base from '../../layouts/Base.astro';
+import { software } from '../../lib/content';
+import { softwareMore } from '../../lib/data';
+import { plain } from '../../lib/text';
+const categories = [...new Set(software.map((p) => p.data.category))].sort();
+const intro = 'Open-source Julia and Python packages for turbulence, spectral transforms, spherical grids, atmospheric physics, and machine learning.';
+---
+<Base title="Software" description={intro}>
+  <main class="swi">
+    <header class="swi-hero"><h1>Software</h1><p>{intro}</p></header>
+
+    <div class="swi-filters" role="group" aria-label="Filter by category">
+      {['All', ...categories].map((c) => <button type="button" class="swi-chip" aria-pressed={String(c === 'All')} data-filter={c}>{c}</button>)}
+    </div>
+
+    <section>
+      <div class="swi-grid">
+        {software.map(({ id, data: p }) => (
+          <article class="swi-card" data-cat={p.category}>
+            <a class="swi-card__link" href={`/software/${id}/`}>
+              {p.hero_image
+                ? <div class="swi-card__thumb"><img src={p.hero_image} alt="" loading="lazy" /></div>
+                : <div class="swi-card__thumb swi-card__thumb--ph">{p.title.split('.')[0]}</div>}
+              <div class="swi-card__body">
+                <span class="swi-card__cat">{p.category}</span>
+                <h2 class="swi-card__title">{p.title}</h2>
+                <p class="swi-card__text">{plain(p.excerpt)}</p>
+              </div>
+            </a>
+            <div class="swi-card__foot">
+              <a href={`/software/${id}/`}>Overview</a>
+              {p.docs && <a href={p.docs}>Docs</a>}
+              <a href={p.repo}>GitHub</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="swi-section-title">More packages</h2>
+      <div class="swi-grid">
+        {softwareMore.map((p) => (
+          <article class="swi-card" data-cat={p.category}>
+            <div class="swi-card__body">
+              <span class="swi-card__cat">{p.category}</span>
+              <h3 class="swi-card__title">{p.title}</h3>
+              <p class="swi-card__text">{p.excerpt}</p>
+            </div>
+            <div class="swi-card__foot">
+              {p.docs && <a href={p.docs}>Docs</a>}
+              <a href={p.repo}>GitHub</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const chips = document.querySelectorAll<HTMLElement>('.swi-chip');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const want = chip.dataset.filter;
+      document.querySelectorAll<HTMLElement>('.swi-card').forEach((card) => (card.hidden = want !== 'All' && card.dataset.cat !== want));
+      document.querySelectorAll<HTMLElement>('.swi section').forEach((s) => (s.hidden = !s.querySelector('.swi-card:not([hidden])')));
+    }),
+  );
+</script>

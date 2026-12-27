@@ -1,0 +1,15 @@
+---
+// /publications/, /talks/ and /teaching/
+import Page from '../../layouts/Page.astro';
+import Tile from '../../components/Tile.astro';
+import { sections } from '../../lib/content';
+import { site } from '../../lib/data';
+export const getStaticPaths = () => Object.keys(sections).map((section) => ({ params: { section } }));
+const section = Astro.params.section as keyof typeof sections;
+const { title, items } = sections[section];
+---
+<Page title={title}>
+  {section === 'publications' && <p class="muted">You can also find my articles on <a href={site.scholar}>Google Scholar</a>.</p>}
+  {items.length === 0 && <p class="muted">Nothing listed yet.</p>}
+  <div class="grid">{items.map((e) => <Tile entry={e} url={`/${section}/${e.id}/`} />)}</div>
+</Page>

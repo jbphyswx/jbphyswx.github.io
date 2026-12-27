@@ -1,0 +1,51 @@
+---
+import Page from '../layouts/Page.astro';
+import Icon from '../components/Icon.astro';
+import { cv } from '../lib/data';
+import { sections } from '../lib/content';
+import { inline, monthYear } from '../lib/text';
+const jobs = [{ title: 'Education', items: cv.education }, { title: 'Work Experience', items: cv.experience }];
+---
+<Page title="CV" heading={false}>
+  <header class="cv-top">
+    <h1>CV</h1>
+    <a class="btn btn--primary" href={cv.pdf} download><Icon name="file-pdf" /> Download PDF</a>
+  </header>
+
+  {jobs.map((s) => (
+    <section class="card cv">
+      <h2 class="label">{s.title}</h2>
+      {s.items.map((e) => (
+        <div class="cv__entry">
+          <h3>{e.title}<span class="cv__date">{e.date}</span></h3>
+          <p>{e.org}</p>
+          {e.detail && <p class="muted">{e.detail}</p>}
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <section class="card cv">
+    <h2 class="label">Skills</h2>
+    <ul class="tags">{cv.skills.map((s) => <li>{s}</li>)}</ul>
+  </section>
+
+  {Object.entries(sections).map(([name, s]) => s.items.length > 0 && (
+    <section class="card cv">
+      <h2 class="label">{name}</h2>
+      {s.items.map(({ id, data }: any) => (
+        <div class="cv__entry">
+          {data.citation
+            ? <p set:html={inline(data.citation)} />
+            : <h3><a href={`/${name}/${id}/`}>{data.title}</a><span class="cv__date">{monthYear(data.date)}</span></h3>
+              <p class="muted">{[data.type, data.venue, data.location].filter(Boolean).join(', ')}</p>}
+        </div>
+      ))}
+    </section>
+  ))}
+
+  <section class="card cv">
+    <h2 class="label">Service &amp; Leadership</h2>
+    {cv.service.map((s) => <p>{s}</p>)}
+  </section>
+</Page>

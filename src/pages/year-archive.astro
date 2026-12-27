@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import { posts } from '../lib/content';
+import { inline, isoDate, longDate, plain, shortDate, truncate } from '../lib/text';
+const [first, ...rest] = posts;
+---
+<Page title="Blog">
+  <article class="card featured">
+    {first.data.image && <a class="featured__image" href={`/${first.id}/`}><img src={first.data.image} alt="" /></a>}
+    <div>
+      <time datetime={isoDate(first.data.date)}>{longDate(first.data.date)}</time>
+      <h2><a href={`/${first.id}/`}>{first.data.title}</a></h2>
+      <p set:html={inline(first.data.excerpt)} />
+      <p><a class="featured__more" href={`/${first.id}/`}>Continue reading</a></p>
+    </div>
+  </article>
+  <div class="grid grid--small">
+    {rest.map((p) => (
+      <article class="card tile">
+        <time datetime={isoDate(p.data.date)}>{shortDate(p.data.date)}</time>
+        <h2 class="tile__title"><a href={`/${p.id}/`}>{p.data.title}</a></h2>
+        <p class="tile__text">{truncate(plain(p.data.excerpt), 120)}</p>
+      </article>
+    ))}
+  </div>
+</Page>

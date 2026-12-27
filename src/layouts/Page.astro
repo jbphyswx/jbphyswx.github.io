@@ -1,0 +1,43 @@
+---
+// A page with your photo and links on the side.
+import { Image } from 'astro:assets';
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import photo from '../assets/profile.png';
+import { site } from '../lib/data';
+
+interface Props { title?: string; description?: string; image?: string; heading?: boolean }
+const { heading = true, ...head } = Astro.props;
+const path = Astro.url.pathname;
+---
+<Base {...head}>
+  <div class="columns">
+    <aside class="sidebar">
+      <div class="author">
+        <Image class="author__photo" src={photo} alt={site.name} width={110} height={110} densities={[1, 2, 3]} loading="eager" />
+        <div>
+          <p class="author__name">{site.name}</p>
+          <p class="author__bio">{site.bio}</p>
+          <ul class="author__facts">
+            <li><Icon name="location-dot" />{site.location}</li>
+            <li><Icon name="building-columns" />{site.employer}</li>
+          </ul>
+        </div>
+      </div>
+      <ul class="sidelinks sidelinks--social">
+        {site.social.map((l) => <li><a href={l.url}><Icon name={l.icon} />{l.title}</a></li>)}
+      </ul>
+      <nav aria-label="Site sections">
+        <ul class="sidelinks">
+          {site.sidebar.map((l) => (
+            <li><a href={l.url} class:list={{ 'is-active': path.startsWith(l.url) }} aria-current={path === l.url ? 'page' : undefined}><Icon name={l.icon} />{l.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+    <main class="main">
+      {heading && head.title && <h1>{head.title}</h1>}
+      <slot />
+    </main>
+  </div>
+</Base>

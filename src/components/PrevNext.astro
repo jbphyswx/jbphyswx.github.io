@@ -1,0 +1,11 @@
+---
+// Links to the neighbours of the current entry in a list.
+const { items, id, base } = Astro.props;
+const i = items.findIndex((e: any) => e.id === id);
+const prev = items[i - 1];
+const next = items[i + 1];
+---
+<nav class="prevnext" aria-label="Previous and next">
+  <span>{prev && <a href={`${base}${prev.id}/`} rel="prev">← {prev.data.title}</a>}</span>
+  <span>{next && <a href={`${base}${next.id}/`} rel="next">{next.data.title} →</a>}</span>
+</nav>

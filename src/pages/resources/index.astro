@@ -1,0 +1,8 @@
+---
+import Page from '../../layouts/Page.astro';
+import Tile from '../../components/Tile.astro';
+import { resourceCategories } from '../../lib/content';
+---
+<Page title="Resources">
+  <div class="grid">{resourceCategories.map((c) => <Tile entry={c} url={`/resources/${c.id}/`} />)}</div>
+</Page>

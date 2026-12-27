@@ -1,0 +1,17 @@
+---
+import Page from '../layouts/Page.astro';
+import { posts } from '../lib/content';
+import { shortDate } from '../lib/text';
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+<Page title="Posts by tag">
+  <ul class="tags">{tags.map((t) => <li><a href={`#${t}`}>{t}</a></li>)}</ul>
+  {tags.map((t) => (
+    <section class="sitemap" id={t}>
+      <h2 class="label">{t}</h2>
+      <ul>
+        {posts.filter((p) => p.data.tags.includes(t)).map((p) => <li><a href={`/${p.id}/`}><small>{shortDate(p.data.date)}</small>{p.data.title}</a></li>)}
+      </ul>
+    </section>
+  ))}
+</Page>

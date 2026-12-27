@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import { metrics as m } from '../lib/data';
+---
+<Page title="Station climate snapshot" description="GHCN daily high/low versus a 1991–2020 climatology. Computed on GCP; stored as a static snapshot so the page survives after the project is torn down.">
+  <div class="prose">
+    <p>This page is a <strong>static snapshot</strong>. It does not call Google Cloud at request time. When the sprint project is deleted, these numbers stay.</p>
+    <p>Source: {m.source}. Generated <time datetime={m.generated_at}>{m.generated_at}</time>. Bytes billed: {m.bytes_billed}.</p>
+    <p>{m.note}</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Station</th><th>Date</th><th>Tmax (°C)</th><th>Tmax clim</th><th>Tmax anom</th><th>Tmin (°C)</th><th>Tmin clim</th><th>Tmin anom</th></tr>
+        </thead>
+        <tbody>
+          {m.stations.map(({ name, state, latest: l }: any) => (
+            <tr>
+              <td>{name} ({state})</td><td class="nowrap">{l.date}</td>
+              <td>{l.tmax_c.toFixed(1)}</td><td>{l.tmax_clim_c}</td><td>{l.tmax_anomaly_c}</td>
+              <td>{l.tmin_c.toFixed(1)}</td><td>{l.tmin_clim_c}</td><td>{l.tmin_anomaly_c}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Page>

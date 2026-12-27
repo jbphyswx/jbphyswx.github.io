@@ -1,0 +1,130 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import '../../styles/software.css';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import { software } from '../../lib/content';
+import { inline, plain } from '../../lib/text';
+
+export const getStaticPaths = () => software.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+const related = p.related.map((id: string) => {
+  const other = software.find((s) => s.id === id);
+  if (!other) throw new Error(`${entry.id}: no related package called "${id}"`);
+  return other;
+});
+const jump = [
+  p.highlights.length && ['what-it-does', 'What it does'],
+  p.why.length && ['why', 'Design notes'],
+  ['quickstart', 'Quick start'],
+  p.gallery.length && ['gallery', 'Gallery'],
+  related.length && ['related', 'Related'],
+].filter(Boolean) as string[][];
+---
+<Base title={p.title} description={plain(p.excerpt)}>
+  <main class="pkg">
+    <p class="pkg-crumbs"><a href="/software/">← All software</a></p>
+
+    <header class:list={['pkg-hero', { 'pkg-hero--stacked': p.hero_stacked, 'pkg-hero--no-img': !p.hero_image }]}>
+      <div>
+        <span class="pkg-eyebrow">{p.category}</span>
+        <h1 class="pkg-title">{p.title}</h1>
+        {p.tagline && <p class="pkg-tagline" set:html={inline(p.tagline)} />}
+        <div class="pkg-cta">
+          {p.docs && <a class="btn btn--primary" href={p.docs}><Icon name="book-open" /> Docs</a>}
+          <a class="btn" href={p.repo}><Icon name="github" /> GitHub</a>
+          {p.doi && <a class="btn" href={p.doi}><Icon name="quote-right" /> DOI</a>}
+        </div>
+        {p.install && (
+          <div class="pkg-install">
+            <span>Julia</span>
+            <code>{p.install}</code>
+            <button type="button">Copy</button>
+          </div>
+        )}
+      </div>
+      {p.hero_image && (
+        <figure class="pkg-hero__fig">
+          <a href={p.hero_image}><img src={p.hero_image} alt={p.hero_alt ?? p.title} /></a>
+          {p.hero_caption && <figcaption set:html={inline(p.hero_caption)} />}
+        </figure>
+      )}
+    </header>
+
+    <ul class="pkg-stats">
+      {p.stats.map((s) => <li><strong>{s.value}</strong><span>{s.label}</span></li>)}
+    </ul>
+
+    <nav class="pkg-subnav" aria-label="On this page">{jump.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}</nav>
+
+    {p.highlights.length > 0 && (
+      <section id="what-it-does">
+        <h2>What it does</h2>
+        {p.summary && <p class="pkg-lede" set:html={inline(p.summary)} />}
+        <div class="pkg-cards">
+          {p.highlights.map((h) => (
+            <div class="pkg-card">
+              {h.icon && <span class="pkg-card__icon"><Icon name={h.icon} /></span>}
+              <h3>{h.title}</h3>
+              <p set:html={inline(h.text)} />
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {p.why.length > 0 && (
+      <section id="why" class="pkg-tinted">
+        <h2>Design notes</h2>
+        {p.why_intro && <p class="pkg-lede" set:html={inline(p.why_intro)} />}
+        <ol class="pkg-why">
+          {p.why.map((w) => <li><h3>{w.title}</h3><p set:html={inline(w.text)} /></li>)}
+        </ol>
+      </section>
+    )}
+
+    <section id="quickstart">
+      <h2>Quick start</h2>
+      <div class="prose pkg-prose"><Content /></div>
+    </section>
+
+    {p.gallery.length > 0 && (
+      <section id="gallery">
+        <h2>Gallery</h2>
+        <p class="pkg-lede">Figures from the package documentation and tests. Click any image for full size.</p>
+        <div class="pkg-gallery">
+          {p.gallery.map((g) => (
+            <figure class:list={['pkg-shot', { 'pkg-shot--wide': g.wide }]}>
+              <a href={g.src}><img src={g.src} alt={g.title} loading="lazy" /></a>
+              <figcaption><strong>{g.title}</strong><span set:html={inline(g.caption)} /></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section id="related">
+        <h2>Related packages</h2>
+        <div class="pkg-related">
+          {related.map((r) => <a href={`/software/${r.id}/`}><strong>{r.data.title}</strong><span>{plain(r.data.excerpt)}</span></a>)}
+        </div>
+      </section>
+    )}
+
+    <PrevNext items={software} id={entry.id} base="/software/" />
+  </main>
+</Base>
+
+<script>
+  document.querySelector('.pkg-install button')?.addEventListener('click', async (e) => {
+    const button = e.currentTarget as HTMLButtonElement;
+    await navigator.clipboard.writeText(document.querySelector('.pkg-install code')!.textContent!);
+    button.textContent = 'Copied';
+    setTimeout(() => (button.textContent = 'Copy'), 1400);
+  });
+</script>

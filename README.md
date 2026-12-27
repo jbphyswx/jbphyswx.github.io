@@ -1,68 +1,41 @@
-# Jordan Benjamin — Personal Site
+# jbphyswx.github.io
 
-Academic personal site built with [Jekyll 4](https://jekyllrb.com/) and the [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) remote theme. Originally forked from [AcademicPages](https://github.com/academicpages/academicpages.github.io).
+My personal site, built with [Astro](https://astro.build). No theme: the layout and styles are all in this repo.
 
-## Local development
+## Preview it on your computer
 
-**Requirements:** Ruby 3.1+ (latest Ruby works fine) and Bundler.
-
-```bash
-# macOS: install Ruby if needed
-brew install ruby
-# then ensure Homebrew Ruby is on your PATH (brew prints instructions after install)
-
-bundle install
-bin/serve
-```
-
-Open [http://127.0.0.1:4000](http://127.0.0.1:4000). The server rebuilds automatically on file changes.
-
-`bin/serve` loads `_config_dev.yml` so internal links stay on localhost (production `url` in `_config.yml` is unchanged for deploy).
-
-**Local preview workflow:** save a file → wait for `...done in X seconds` → refresh the browser (Cmd+Shift+R). Do not refresh while a rebuild is running. If the site looks broken (missing CSS/photo), run `bin/build` then restart `bin/serve`. Restart `bin/serve` after any `_config.yml` change.
-
-Other useful commands:
+Needs [Node](https://nodejs.org) (`brew install node`).
 
 ```bash
-bundle exec jekyll build          # one-off build → _site/
-bundle exec jekyll serve --livereload --drafts  # include draft posts
+npm install
+npm run dev
 ```
 
-## Editing content
+Then open http://localhost:4321. It updates as you save.
 
-| What | Where |
-|------|-------|
-| Home page | `_pages/about.md` |
-| Site settings, author info, nav | `_config.yml`, `_data/navigation.yml` |
-| Blog posts | `_posts/` |
-| Publications | `_publications/` |
-| Talks | `_talks/` |
-| Teaching | `_teaching/` |
-| Software | `_software/` |
-| CV | `_pages/cv.md` |
+## Where things are
 
-Restart the dev server after changing `_config.yml`.
+| To change | Edit |
+|---|---|
+| Name, links, menus | `src/data/site.yml` |
+| Home page text and updates | `src/data/home.yml` |
+| CV | `src/data/cv.yml`, `public/files/` for the PDF |
+| Blog posts | `src/content/posts/` |
+| Software pages | `src/content/software/` |
+| Small "More packages" cards | `src/data/software_more.yml` |
+| Research topics and projects | `src/content/research-topics/`, `src/content/research-projects/` |
+| Publications, talks, teaching | `src/content/publications/`, `talks/`, `teaching/` |
+| Resources | `src/content/resources/` |
+| Images | `public/images/` (use as `/images/…`) |
+| Colours, spacing, fonts | `src/styles/` |
+| Page layouts | `src/pages/`, `src/layouts/`, `src/components/` |
 
-## Deployment
+To add something, copy a file in the same folder; the file name becomes the address. Files starting with `_` are ignored, so `_example.md` shows the format without being published. The fields each kind of page can have are listed in `src/content.config.ts`.
 
-GitHub Pages builds and publishes the site on each push to `main`.
+Math works in any page: `$x$` or `$$x$$` in a sentence, and `$$…$$` on a line of its own for a numbered equation.
 
-## Tech stack
+## Publishing
 
-- Jekyll 4.4 + Minimal Mistakes (remote theme)
-- Sass via `jekyll-sass-converter` + `sassc`
+Push to `main` and the workflow in `.github/workflows/site.yml` builds and publishes the site. Other branches are built but not published.
 
-## Related projects
-
-Notes on other academic site templates and tools worth comparing:
-
-- [Minimal Mistakes Theme](https://mmistakes.github.io/minimal-mistakes/) — Actively maintained Jekyll theme
-- [AcademicPages](https://github.com/academicpages/academicpages.github.io) — Original template this was forked from
-- [al-folio](https://github.com/alshedivat/al-folio) — Alternative academic portfolio template
-- [astro](https://github.com/withastro/astro)
-- [Hugo, HugoBlox](https://github.com/HugoBlox/hugo-theme-academic-cv), https://github.com/HugoBlox/kit
-- https://github.com/sbryngelson/academic-website-template [and https://ethan-pickering.github.io/aboutwebsite.html]
-
----
-
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+Everything installs at its newest version, on purpose: no lockfile, no pinned versions. If an update breaks something, the build fails and the last good version stays online.

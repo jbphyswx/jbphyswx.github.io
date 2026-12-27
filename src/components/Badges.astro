@@ -1,0 +1,12 @@
+---
+import { topics as all } from '../lib/content';
+const { topics = [] } = Astro.props;
+const shown = topics.map((id: string) => {
+  const topic = all.find((t) => t.id === id);
+  if (!topic) throw new Error(`No research topic called "${id}"`);
+  return topic;
+});
+---
+<p class="badges">
+  {shown.map((t: any) => <a class="badge" href={`/research/topics/${t.id}/`} style={`--c: ${t.data.color}`}>{t.data.title}</a>)}
+</p>

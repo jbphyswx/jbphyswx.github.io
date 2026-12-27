@@ -1,0 +1,19 @@
+---
+import Page from '../../layouts/Page.astro';
+import Tile from '../../components/Tile.astro';
+import { projects, topics } from '../../lib/content';
+import { inline } from '../../lib/text';
+---
+<Page title="Research">
+  <p class="muted"><em>Placeholder content</em> — pages are under construction while the layout is being previewed.</p>
+  <div class="stack">
+    {topics.map((t) => (
+      <article class="card tile topic" style={`--c: ${t.data.color}`}>
+        <h2 class="tile__title"><a href={`/research/topics/${t.id}/`}>{t.data.title}</a></h2>
+        <p class="tile__text" set:html={inline(t.data.excerpt)} />
+      </article>
+    ))}
+  </div>
+  <h2>All projects</h2>
+  <div class="grid">{projects.map((p) => <Tile entry={p} url={`/research/projects/${p.id}/`} badges />)}</div>
+</Page>

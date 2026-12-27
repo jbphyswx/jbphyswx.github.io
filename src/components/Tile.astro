@@ -1,0 +1,17 @@
+---
+// A card linking to a publication, talk, class, project or category.
+import Badges from './Badges.astro';
+import Icon from './Icon.astro';
+import { inline, monthYear } from '../lib/text';
+
+const { entry, url, badges = false } = Astro.props;
+const d = entry.data;
+const facts = [d.type, d.venue, d.location, d.date && monthYear(d.date)].filter(Boolean).join(' · ');
+---
+<article class="card tile">
+  {badges && <Badges topics={d.topics} />}
+  <h2 class="tile__title"><a href={url}>{d.title}</a></h2>
+  {facts && <p class="tile__facts">{facts}</p>}
+  {d.excerpt && <p class="tile__text" set:html={inline(d.excerpt)} />}
+  {d.paperurl && <p class="tile__facts"><a href={d.paperurl}><Icon name="file-pdf" /> PDF</a></p>}
+</article>

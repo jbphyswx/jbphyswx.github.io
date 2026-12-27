@@ -1,0 +1,12 @@
+---
+// A Font Awesome icon by name ("layer-group" or "fa-layer-group"). An unknown name fails the build.
+import * as solid from '@fortawesome/free-solid-svg-icons';
+import * as brands from '@fortawesome/free-brands-svg-icons';
+
+const { name } = Astro.props;
+const key = 'fa' + name.replace(/^fa-/, '').split('-').map((w: string) => w[0].toUpperCase() + w.slice(1)).join('');
+const found = (solid as any)[key] ?? (brands as any)[key];
+if (!found) throw new Error(`No Font Awesome icon called "${name}"`);
+const [width, height, , , path] = found.icon;
+---
+<svg class="icon" viewBox={`0 0 ${width} ${height}`} aria-hidden="true"><path d={path} /></svg>

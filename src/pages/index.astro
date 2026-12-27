@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import { home } from '../lib/data';
+import { inline, shortDate } from '../lib/text';
+const colors = ['#C4785A', '#4A7C9B', '#2A9D8F', '#8B6BB8', '#5B8F72'];
+---
+<Page>
+  <section class="about">
+    <h1>About</h1>
+    <p set:html={inline(home.about)} />
+    <div class="about__interests">
+      <h2>Interests</h2>
+      <ul>{home.interests.map((i) => <li>{i}</li>)}</ul>
+    </div>
+    <h2>Lately</h2>
+    <p set:html={inline(home.lately)} />
+  </section>
+
+  <h2 class="updates-title">Recent updates</h2>
+  <div class="stack">
+    {home.updates.map((u, i) => (
+      <article class="update" style={`--c: ${colors[i % colors.length]}`}>
+        <time datetime={u.date}>{shortDate(new Date(u.date))}</time>
+        <h3>{u.title}</h3>
+        <p set:html={inline(u.text)} />
+      </article>
+    ))}
+  </div>
+</Page>

@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/data';
+import { posts, projects, resourceCategories, software, topics } from '../lib/content';
+
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = site.description, image } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const fullTitle = title ? `${title} - ${site.title}` : site.title;
+
+const link = (base: string) => (e: any) => ({ title: e.data.title, url: `${base}${e.id}/` });
+const menus: Record<string, { title: string; url: string }[]> = {
+  '/research/': [...topics.map(link('/research/topics/')), ...projects.map(link('/research/projects/'))],
+  '/software/': software.map(link('/software/')),
+  '/resources/': resourceCategories.map(link('/resources/')),
+};
+const isPost = posts.some((p) => path === `/${p.id}/`);
+const active = (url: string) => path.startsWith(url) || (url === '/year-archive/' && isPost);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.title} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/feed.xml" />
+    <script is:inline>
+      // Set the theme before anything is drawn: your saved choice, else the system's.
+      (() => {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const apply = () => {
+          document.documentElement.dataset.theme = localStorage.getItem('theme') ?? (system.matches ? 'dark' : 'light');
+        };
+        apply();
+        system.addEventListener('change', apply);
+      })();
+    </script>
+    {import.meta.env.PROD && (
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics}`}></script>
+      <script is:inline define:vars={{ id: site.analytics }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', id);
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="masthead__inner">
+        <a class="masthead__home" href="/">Home</a>
+        <nav class="topnav" aria-label="Main">
+          <ul>
+            {site.nav.map(({ title, url }) => (
+              <li class:list={['topnav__item', { 'is-active': active(url) }]}>
+                <a href={url} aria-current={path === url ? 'page' : undefined}>{title}</a>
+                {menus[url]?.length > 0 && (
+                  <ul class="menu">
+                    <li class="menu__all"><a href={url}>All {title.toLowerCase()}</a></li>
+                    {menus[url].map((m) => (
+                      <li><a href={m.url} aria-current={path === m.url ? 'page' : undefined}>{m.title}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="search" role="search">
+          <input type="search" id="search" placeholder="Search…" aria-label="Search this site" autocomplete="off" spellcheck="false" />
+          <ul class="search__results" hidden></ul>
+        </div>
+        <button type="button" class="theme-toggle" aria-label="Switch between light and dark" title="Light / dark">
+          <Icon name="circle-half-stroke" />
+        </button>
+      </div>
+    </header>
+
+    <div id="content"><slot /></div>
+
+    <footer class="footer">
+      <a href="/sitemap/">Sitemap</a>
+      <small>&copy; {new Date().getFullYear()} {site.name}</small>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      document.querySelector('.theme-toggle')!.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', root.dataset.theme);
+      });
+
+      // Search: every word must appear in the page; words in the title count most.
+      type Page = { title: string; url: string; excerpt: string; text: string };
+      const box = document.querySelector<HTMLElement>('.search')!;
+      const input = box.querySelector('input')!;
+      const results = box.querySelector('ul')!;
+      let pages: Promise<Page[]> | undefined;
+      const load = () => (pages ??= fetch('/search.json').then((r) => r.json()));
+
+      input.addEventListener('focus', load);
+      input.addEventListener('input', async () => {
+        const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        const all = await load();
+        const hits = all
+          .map((p) => {
+            const title = p.title.toLowerCase();
+            const rest = `${p.excerpt} ${p.text}`.toLowerCase();
+            const found = words.every((w) => title.includes(w) || rest.includes(w));
+            return { p, score: found ? 1 + words.filter((w) => title.includes(w)).length : 0 };
+          })
+          .filter((h) => h.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12);
+        results.replaceChildren(
+          ...hits.map(({ p }) => {
+            const a = Object.assign(document.createElement('a'), { href: p.url });
+            a.append(
+              Object.assign(document.createElement('strong'), { textContent: p.title }),
+              Object.assign(document.createElement('span'), { textContent: p.excerpt }),
+            );
+            const li = document.createElement('li');
+            li.append(a);
+            return li;
+          }),
+        );
+        if (hits.length === 0) results.append(Object.assign(document.createElement('li'), { textContent: 'Nothing found', className: 'search__none' }));
+        results.hidden = words.length === 0;
+      });
+      document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) results.hidden = true; });
+      box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { results.hidden = true; input.blur(); } });
+    </script>
+  </body>
+</html>

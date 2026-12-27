@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Page from '../layouts/Page.astro';
+import PrevNext from '../components/PrevNext.astro';
+import { posts } from '../lib/content';
+import { isoDate, longDate, plain } from '../lib/text';
+
+export const getStaticPaths = () => posts.map((post) => ({ params: { post: post.id }, props: { post } }));
+const { post } = Astro.props;
+const { title, date, excerpt, image, tags } = post.data;
+const { Content } = await render(post);
+const minutes = Math.max(1, Math.round(plain(post.body).split(' ').length / 160));
+---
+<Page title={title} description={plain(excerpt)} image={image}>
+  <p class="muted"><time datetime={isoDate(date)}>{longDate(date)}</time> · {minutes} minute read</p>
+  <article class="prose"><Content /></article>
+  {tags.length > 0 && <ul class="tags">{[...tags].sort().map((t) => <li><a href={`/tags/#${t}`}>{t}</a></li>)}</ul>}
+  <PrevNext items={[...posts].reverse()} id={post.id} base="/" />
+</Page>

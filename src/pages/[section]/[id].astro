@@ -1,0 +1,23 @@
+---
+// One publication, talk or class
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Page from '../../layouts/Page.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import { sections } from '../../lib/content';
+import { inline, longDate, plain } from '../../lib/text';
+export const getStaticPaths = () =>
+  Object.entries(sections).flatMap(([section, { items }]) => items.map((e: any) => ({ params: { section, id: e.id }, props: { entry: e, items } })));
+const { entry, items } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+<Page title={d.title} description={plain(d.excerpt) || undefined}>
+  <p class="muted">{[d.type, d.venue, d.location, longDate(d.date)].filter(Boolean).join(' · ')}</p>
+  <article class="prose">
+    <Content />
+    {d.citation && <p>Recommended citation: <Fragment set:html={inline(d.citation)} /></p>}
+    {d.paperurl && <p><a href={d.paperurl}>Download the paper</a></p>}
+  </article>
+  <PrevNext items={items} id={entry.id} base={`/${Astro.params.section}/`} />
+</Page>

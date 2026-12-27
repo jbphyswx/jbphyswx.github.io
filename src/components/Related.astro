@@ -1,0 +1,17 @@
+---
+// Publications and talks tagged with any of the given research topics.
+import Tile from './Tile.astro';
+import { publications, talks } from '../lib/content';
+const { topics } = Astro.props;
+const tagged = (items: any[]) => items.filter((e) => e.data.research_topics.some((t: string) => topics.includes(t)));
+const groups = [
+  { title: 'Publications', base: '/publications/', items: tagged(publications) },
+  { title: 'Talks', base: '/talks/', items: tagged(talks) },
+].filter((g) => g.items.length > 0);
+---
+{groups.map((g) => (
+  <section>
+    <h2>{g.title}</h2>
+    <div class="grid">{g.items.map((e) => <Tile entry={e} url={`${g.base}${e.id}/`} />)}</div>
+  </section>
+))}

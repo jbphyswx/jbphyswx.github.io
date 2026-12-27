@@ -1,0 +1,26 @@
+pdf: /files/Benjamin,Jordan_CV.pdf
+
+education:
+  - title: Ph.D. Environmental Science & Engineering
+    date: 2026 (expected)
+    org: California Institute of Technology
+    detail: "Advisor: Professor Tapio Schneider"
+  - title: M.S. Environmental Science & Engineering
+    date: "2021"
+    org: California Institute of Technology
+  - title: B.S. Physics; Earth, Atmospheric & Planetary Sciences
+    date: "2019"
+    org: Massachusetts Institute of Technology
+
+experience:
+  - title: Coming Soon
+    date: TBD
+    org: Dolorem Ipsum
+    detail: "Supervisor: Professor Git"
+
+skills: [TBD 1, TBD 2, "TBD 2.1"]
+
+# Publications, talks and teaching are filled in from src/content.
+
+service:
+  - Currently signed in to 43 different Slack teams

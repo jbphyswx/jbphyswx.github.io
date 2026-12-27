@@ -1,0 +1,30 @@
+title: "Jordan Benjamin / Jordan's site"
+name: Jordan Benjamin
+description: PhD Student & Climate Scientist
+bio: PhD Student @ Caltech Environmental Science & Engineering
+location: Pasadena, CA
+employer: California Institute of Technology
+scholar: https://scholar.google.com/citations?user=w4ujmCYAAAAJ
+analytics: G-G4KYP921MC # Google Analytics
+
+# Icons are Font Awesome names: https://fontawesome.com/search?ic=free
+social:
+  - { title: ORCID, url: "https://orcid.org/0009-0004-5326-2300", icon: orcid }
+  - { title: Google Scholar, url: "https://scholar.google.com/citations?user=w4ujmCYAAAAJ", icon: graduation-cap }
+  - { title: GitHub, url: "https://github.com/jbphyswx", icon: github }
+  - { title: LinkedIn, url: "https://www.linkedin.com/in/jordantbenjamin", icon: linkedin }
+
+# Top of every page
+nav:
+  - { title: Research, url: /research/ }
+  - { title: Software, url: /software/ }
+  - { title: Resources, url: /resources/ }
+  - { title: Blog, url: /year-archive/ }
+
+# Under your photo
+sidebar:
+  - { title: CV, url: /cv/, icon: file-lines }
+  - { title: Publications, url: /publications/, icon: book-open }
+  - { title: Talks, url: /talks/, icon: microphone }
+  - { title: Teaching, url: /teaching/, icon: chalkboard-user }
+  - { title: Climate snapshot, url: /climate-metrics/, icon: temperature-high }

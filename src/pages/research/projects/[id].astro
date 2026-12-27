@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Page from '../../../layouts/Page.astro';
+import Badges from '../../../components/Badges.astro';
+import Related from '../../../components/Related.astro';
+import { projects } from '../../../lib/content';
+import { plain } from '../../../lib/text';
+export const getStaticPaths = () => projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<Page title={project.data.title} description={plain(project.data.excerpt)}>
+  <Badges topics={project.data.topics} />
+  {project.data.status && <p class="label">{project.data.status}</p>}
+  <div class="prose"><Content /></div>
+  <Related topics={project.data.topics} />
+</Page>

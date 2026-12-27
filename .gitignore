@@ -1,9 +1,5 @@
-_site/
-.bundle/
-vendor/
-
-.venv/
-__pycache__/
-*.pyc
-artifacts/*.json
+node_modules/
+dist/
+.astro/
 .DS_Store
+package-lock.json

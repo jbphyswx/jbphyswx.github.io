@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { siteMap } from '../lib/content';
+---
+<Page title="Sitemap">
+  {siteMap.map((g) => (
+    <section class="sitemap">
+      <h2 class="label">{g.title}</h2>
+      <ul>{g.pages.map((p) => <li><a href={p.url}>{p.title}</a></li>)}</ul>
+    </section>
+  ))}
+</Page>

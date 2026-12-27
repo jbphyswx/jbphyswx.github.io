@@ -1,0 +1,46 @@
+---
+// A category lists its resources; a resource has its own page.
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import { resourceCategories, resources } from '../../lib/content';
+import { logo } from '../../lib/logo';
+import { inline, plain } from '../../lib/text';
+export const getStaticPaths = () => [...resourceCategories, ...resources].map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+const { entry }: any = Astro.props;
+const d = entry.data;
+const members = resources.filter((r) => r.data.category === entry.id);
+const category: any = resourceCategories.find((c) => c.id === d.category);
+const { Content } = await render(entry);
+---
+{d.link ? (
+  <Page title={d.title} description={plain(d.excerpt)} heading={false}>
+    <p><a href={`/resources/${category.id}/`}>← {category.data.title}</a></p>
+    <article class="card resource">
+      <img class:list={{ wide: d.logo_wide }} src={logo(entry)} alt="" />
+      <div>
+        <h1>{d.title}</h1>
+        <p class="muted">{d.tagline}</p>
+        <p set:html={inline(d.excerpt)} />
+        <Content />
+        <a class="btn" href={d.link} target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+    </article>
+    <PrevNext items={resources.filter((r) => r.data.category === d.category)} id={entry.id} base="/resources/" />
+  </Page>
+) : (
+  <Page title={d.title} description={plain(d.excerpt)}>
+    <div class="squares">
+      {members.map((r) => (
+        <article class="card square" title={plain(r.data.excerpt)}>
+          <a href={r.data.link} target="_blank" rel="noopener">
+            <img class:list={{ wide: r.data.logo_wide }} src={logo(r)} alt="" loading="lazy" />
+            <strong>{r.data.title}</strong>
+            <span>{r.data.tagline}</span>
+          </a>
+          <a class="square__info" href={`/resources/${r.id}/`} aria-label={`About ${r.data.title}`}>i</a>
+        </article>
+      ))}
+    </div>
+  </Page>
+)}
