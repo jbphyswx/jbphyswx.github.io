@@ -7,6 +7,7 @@ author_profile: true
 
 {% include base_path %}
 
+{% if site.teaching.size == 0 %}<p>Nothing listed yet.</p>{% endif %}
 <div class="software-grid">
   {% for post in site.teaching reversed %}
     {% include archive-single-tile.html %}

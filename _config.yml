@@ -87,6 +87,7 @@ analytics:
 author:
   name             : "Jordan Benjamin"
   avatar           : "profile.png"
+  avatar_small     : "profile-small.jpg" # shown on pages; a click opens the full-size avatar
   bio              : "PhD Student @ Caltech Environmental Science & Engineering"
   location         : "Pasadena, CA"
   employer         : " California Institute of Technology"
@@ -141,6 +142,15 @@ exclude:
   - LICENSE
   - README
   - Rakefile
+  - README.md
+  - CONTRIBUTING.md
+  - bin
+  - WEBSITE_UPDATE_PLAN.md
+  - docs
+  - markdown_generator
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
@@ -221,8 +231,8 @@ defaults:
       author_profile: true
       read_time: true
       comments: true
-      share: true
-      related: true
+      share: false
+      related: false
   # _pages
   - scope:
       path: ""
@@ -237,7 +247,7 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
+      share: false
       comments: true
   # _publications
   - scope:
@@ -246,7 +256,7 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
+      share: false
       comments: true
   # _software
   - scope:
@@ -278,7 +288,7 @@ defaults:
     values:
       layout: talk
       author_profile: true
-      share: true
+      share: false
   # _research_topics
   - scope:
       path: ""
@@ -315,6 +325,7 @@ plugins:
   - jekyll-include-cache
   - jekyll-seo-tag
   - jekyll-paginate
+  - jekyll-redirect-from
 
 
 # Archives
@@ -327,9 +338,6 @@ plugins:
 #  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
 #  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
 #  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
 tag_archive:
   type: liquid
   path: /tags/

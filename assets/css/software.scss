@@ -269,3 +269,7 @@ html { scroll-behavior: smooth; }
   .pkg-gallery { grid-template-columns: 1fr; }
   .pkg-section--tinted { padding: 1.25rem 1.1rem; }
 }
+
+@media (max-width: 800px) {
+  .pkg-prose table { display: block; overflow-x: auto; }
+}

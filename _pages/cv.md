@@ -59,20 +59,24 @@ redirect_from:
   </ul>
 </section>
 
+{% if site.publications.size > 0 %}
 <section class="cv-section">
   <h2 class="cv-section__heading">Publications</h2>
   {% include cv-publications.html %}
 </section>
+{% endif %}
 
 <section class="cv-section">
   <h2 class="cv-section__heading">Talks</h2>
   {% include cv-talks.html %}
 </section>
 
+{% if site.teaching.size > 0 %}
 <section class="cv-section">
   <h2 class="cv-section__heading">Teaching</h2>
   {% include cv-teaching.html %}
 </section>
+{% endif %}
 
 <section class="cv-section">
   <h2 class="cv-section__heading">Service &amp; Leadership</h2>

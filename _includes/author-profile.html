@@ -10,7 +10,9 @@
     {% if author.avatar contains "://" %}
     	<img src="{{ author.avatar }}" alt="{{ author.name }}">
     {% else %}
-    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
+      {% comment %}The page shows a small copy; clicking it opens the full-size photo. After replacing images/profile.png, remake the copy with:
+      sips -Z 440 -s format jpeg -s formatOptions 88 images/profile.png --out images/profile-small.jpg{% endcomment %}
+      <a href="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" title="Open full-size photo"><img src="{{ author.avatar_small | default: author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}"></a>
     {% endif %}
   </div>
 

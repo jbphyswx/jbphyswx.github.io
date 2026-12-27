@@ -755,6 +755,10 @@ a:active {
   color: #3dd4c7;
 }
 
+.software-nav a {
+  overflow-wrap: anywhere;
+}
+
 .software-nav__arrow {
   flex-shrink: 0;
 }
@@ -790,6 +794,29 @@ a:active {
   align-self: center;
   gap: 0.35rem;
   flex-shrink: 0;
+}
+
+/* Light/dark button in the top bar; phones hide the sidebar one, which would sit right below it */
+.masthead-theme {
+  padding: 0.4rem 0.45rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.masthead-theme:hover,
+.masthead-theme:focus-visible {
+  background: rgba(128, 128, 128, 0.14);
+}
+
+@media (max-width: 63.9375em) {
+  .sidebar-theme {
+    display: none;
+  }
 }
 
 /* Masthead search bar */
@@ -1768,4 +1795,54 @@ a.research-badge:focus {
 
 .sitemap__tile--dated .sitemap__label {
   display: block;
+}
+
+/* Phones: menu links get their own row, and the sidebar takes only the space it needs */
+@media (max-width: 63.9375em) {
+  .sidebar.sticky {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 47.9375em) {
+  .greedy-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .greedy-nav .visible-links {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: space-between;
+    margin: 0.35rem 0 0;
+  }
+
+  .greedy-nav .visible-links .masthead__menu-item > a {
+    margin: 0;
+  }
+
+  /* hover menus hang off the screen here, so the links go straight to their pages */
+  .nav-dropdown {
+    display: none;
+  }
+
+  .masthead-search__input {
+    max-width: 45vw;
+  }
+}
+
+/* Phones: long equations scroll inside their own box, long code names wrap */
+@media (max-width: 63.9375em) {
+  .MJXc-display {
+    padding-bottom: 0.3rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
 }

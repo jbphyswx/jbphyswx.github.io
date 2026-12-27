@@ -142,18 +142,6 @@ layout: default
   </section>
   {% endif %}
 
-  <!-- ───────────── Footer CTA ───────────── -->
-  <section class="pkg-footer-cta">
-    <div>
-      <h2>{{ pkg.title }}</h2>
-      <p>Source code, issues, and documentation.</p>
-    </div>
-    <div class="pkg-cta">
-      {% if pkg.docs %}<a class="pkg-btn pkg-btn--primary" href="{{ pkg.docs }}" target="_blank" rel="noopener">Documentation</a>{% endif %}
-      {% if pkg.repo %}<a class="pkg-btn" href="{{ pkg.repo }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-    </div>
-  </section>
-
   {% include software_pagination.html %}
 </div>
 

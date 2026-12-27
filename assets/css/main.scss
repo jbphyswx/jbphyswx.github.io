@@ -181,3 +181,52 @@ html .pkg-btn--primary:hover {
   background: #1a6e66;
   color: #fff;
 }
+
+/* CV, menus and search results: custom.scss styles these for dark mode, so lighten them here */
+html .cv-section {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+html .cv-section__heading {
+  color: #1f7f76;
+}
+
+html .cv-download {
+  background: #20857c;
+  color: #fff;
+}
+
+html .cv-download:hover,
+html .cv-download:focus {
+  background: #1a6e66;
+  color: #fff;
+}
+
+html .cv a:hover {
+  color: #1f7f76;
+}
+
+html .sidebar-nav__item--active a,
+html .sidebar-nav__item--active a:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+html .nav-dropdown,
+html .nav-dropdown__submenu,
+html .masthead-search__results {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.14);
+}
+
+html .nav-dropdown a,
+html .masthead-search__results .archive__item-title a {
+  color: #1f2933;
+}
+
+html .nav-dropdown a:hover,
+html .nav-dropdown .nav-dropdown__item--active > a,
+html .masthead-search__results .archive__item-title a:hover {
+  color: #1f7f76;
+}

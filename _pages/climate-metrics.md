@@ -36,7 +36,7 @@ This page is a **static snapshot**. It does not call Google Cloud at request tim
       {% assign L = s.latest %}
       <tr>
         <td>{{ s.name }}{% if s.state %} ({{ s.state }}){% endif %}</td>
-        <td>{{ L.date }}</td>
+        <td style="white-space: nowrap">{{ L.date }}</td>
         <td>{{ L.tmax_c }}</td>
         <td>{{ L.tmax_clim_c }}</td>
         <td>{{ L.tmax_anomaly_c }}</td>

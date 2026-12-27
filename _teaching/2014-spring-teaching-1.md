@@ -1,4 +1,5 @@
 ---
+published: false # sample from the template, kept as a format example
 title: "Teaching experience 1"
 collection: teaching
 type: "Undergraduate course"

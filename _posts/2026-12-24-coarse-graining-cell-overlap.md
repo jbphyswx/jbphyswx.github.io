@@ -347,7 +347,7 @@ try {
     update();
   });
   // Re-render canvas colors if light/dark theme is toggled
-  document.querySelectorAll('.sidebar-theme__button').forEach((btn) =>
+  document.querySelectorAll('.sidebar-theme__button, .masthead-theme').forEach((btn) =>
     btn.addEventListener('click', () => setTimeout(update, 30))
   );
 } catch (err) {
