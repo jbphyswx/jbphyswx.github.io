@@ -125,11 +125,13 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 .author__facts li { display: flex; gap: 0.35rem; margin-top: 0.3rem; }
 .author__facts .icon { flex: none; margin-top: 0.25em; }
 .sidelinks { display: flex; flex-wrap: wrap; gap: 0.15rem 0.3rem; margin: 0.8rem 0; font-size: 0.85rem; }
-.sidelinks a { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.55rem; border-radius: 0.4rem; color: inherit; }
-.sidelinks a:hover { background: var(--hover); text-decoration: none; }
+.sidelinks a, .sidelinks button { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.55rem; border-radius: 0.4rem; color: inherit; }
+.sidelinks button { width: 100%; border: 0; background: none; font: inherit; cursor: pointer; }
+.sidelinks a:hover, .sidelinks button:hover { background: var(--hover); text-decoration: none; }
 .sidelinks a.is-active { background: var(--selected); font-weight: 600; }
 .sidelinks .icon { opacity: 0.7; }
 @media (max-width: 63.99em) {
+  .theme-switch { display: none !important; }
   .sidebar { margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
 }
 @media (min-width: 64em) {
@@ -142,9 +144,10 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
   .author { display: block; }
   .author__photo { display: block; margin-bottom: 0.5rem; }
   .author__bio { margin: 0.4rem 0 0.7rem !important; }
-  .sidelinks { display: block; font-size: 0.9rem; }
-  .sidelinks li { margin: 0.15rem 0; }
-  .sidelinks--social { margin-top: 1.3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); font-size: 0.75rem; }
+  .sidelinks { display: block; margin: 0.6rem 0; font-size: 0.9rem; }
+  nav + .sidelinks { margin-top: -0.6rem; }
+  .sidelinks a, .sidelinks button { padding-block: 0.3rem; }
+  .sidelinks--social { margin-top: 0.8rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.75rem; }
 }
 @media (min-width: 80em) {
   .masthead__inner, .columns { grid-template-columns: 278px 1fr; }

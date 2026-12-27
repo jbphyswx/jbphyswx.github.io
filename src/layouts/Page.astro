@@ -14,7 +14,7 @@ const path = Astro.url.pathname;
   <div class="columns">
     <aside class="sidebar">
       <div class="author">
-        <Image class="author__photo" src={photo} alt={site.name} width={110} height={110} densities={[1, 2, 3]} loading="eager" />
+        <Image class="author__photo" src={photo} alt={site.name} width={110} height={110} densities={[1, 2, 3, 4]} quality={90} loading="eager" />
         <div>
           <p class="author__name">{site.name}</p>
           <p class="author__bio">{site.bio}</p>
@@ -34,6 +34,9 @@ const path = Astro.url.pathname;
           ))}
         </ul>
       </nav>
+      <div class="sidelinks">
+        <button type="button" class="theme-switch"><Icon name="circle-half-stroke" />Light / dark</button>
+      </div>
     </aside>
     <main class="main">
       {heading && head.title && <h1>{head.title}</h1>}

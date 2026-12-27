@@ -96,10 +96,10 @@ const active = (url: string) => path.startsWith(url) || (url === '/year-archive/
 
     <script>
       const root = document.documentElement;
-      document.querySelector('.theme-toggle')!.addEventListener('click', () => {
+      document.querySelectorAll('.theme-toggle, .theme-switch').forEach((button) => button.addEventListener('click', () => {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
         localStorage.setItem('theme', root.dataset.theme);
-      });
+      }));
 
       // Search: every word must appear in the page; words in the title count most.
       type Page = { title: string; url: string; excerpt: string; text: string };
