@@ -118,7 +118,8 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 .main { min-width: 0; }
 .main > h1:first-child { overflow-wrap: anywhere; }
 .author { display: flex; align-items: center; gap: 1rem; }
-.author__photo { flex: none; width: 5rem; height: 5rem; border-radius: 50%; padding: 4px; border: 1px solid var(--border); }
+.author__link { flex: none; width: fit-content; border-radius: 50%; }
+.author__photo { display: block; width: 5rem; height: 5rem; border-radius: 50%; padding: 4px; border: 1px solid var(--border); }
 .author p { margin: 0; }
 .author__name { font-weight: 700; }
 .author__bio, .author__facts { font-size: 0.75rem; line-height: 1.5; }

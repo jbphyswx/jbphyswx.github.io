@@ -14,7 +14,9 @@ const path = Astro.url.pathname;
   <div class="columns">
     <aside class="sidebar">
       <div class="author">
-        <Image class="author__photo" src={photo} alt={site.name} width={110} height={110} densities={[1, 2, 3, 4]} quality={90} loading="eager" />
+        <a class="author__link" href="/images/profile.png" title="Open full-size photo">
+          <Image class="author__photo" src={photo} alt={site.name} width={110} height={110} densities={[1, 2, 3, 4]} quality={90} loading="eager" />
+        </a>
         <div>
           <p class="author__name">{site.name}</p>
           <p class="author__bio">{site.bio}</p>
