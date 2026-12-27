@@ -45,20 +45,11 @@ Restart the dev server after changing `_config.yml`.
 
 ## Deployment
 
-The site is built and deployed via GitHub Actions (`.github/workflows/deploy.yml`), not GitHub's legacy Jekyll builder. This allows Jekyll 4 and the remote theme.
-
-To publish:
-
-1. Push to `main`
-2. In the repo on GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**
-3. The deploy workflow runs automatically on each push to `main`
-
-The repo can stay private if you have GitHub Pro (or equivalent) with Pages enabled.
+GitHub Pages builds and publishes the site on each push to `main`.
 
 ## Tech stack
 
 - Jekyll 4.4 + Minimal Mistakes (remote theme)
-- GitHub Actions for build and deploy
 - Sass via `jekyll-sass-converter` + `sassc`
 
 ## Related projects
